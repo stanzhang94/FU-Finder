@@ -36,7 +36,7 @@ namespace FUFinder
                 $"体力：{Game1.player.Stamina:0} / {Game1.player.MaxStamina}\n" +
                 $"生命：{Game1.player.health} / {Game1.player.maxHealth}\n\n" +
                 $"移动速度：{Game1.player.addedSpeed}\n" +
-                $"攻击：{Game1.player.buffs.Attack}\n" +
+                $"攻击加成：{Game1.player.buffs.Attack}\n" +
                 $"防御：{Game1.player.buffs.Defense}\n" +
                 $"磁铁范围：{Game1.player.buffs.MagneticRadius}\n" +
 
