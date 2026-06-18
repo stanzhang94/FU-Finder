@@ -31,6 +31,7 @@ namespace FUFinder
             string info =
                 $"今日幸运值：{dailyLuck:0.000}\n" +
                 $"今日运气评级：{GetLuckRating(dailyLuck)}\n" +
+                $"额外幸运：{Game1.player.buffs.LuckLevel}\n" +
                 $"明日天气：{GetTomorrowWeather()}\n\n" +
 
                 $"体力：{Game1.player.Stamina:0} / {Game1.player.MaxStamina}\n" +
