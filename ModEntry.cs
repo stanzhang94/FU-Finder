@@ -1,6 +1,8 @@
+using System.Linq;
 using StardewModdingAPI;
 using StardewModdingAPI.Events;
 using StardewValley;
+using StardewValley.Locations;
 
 namespace FUFinder
 {
@@ -28,6 +30,21 @@ namespace FUFinder
         {
             double dailyLuck = Game1.player.team.sharedDailyLuck.Value;
 
+            int outdoorAnimals = Game1.getFarm().animals.Count();
+            int indoorAnimals = 0;
+
+            foreach (var building in Game1.getFarm().buildings)
+                {
+                    var indoors = building.GetIndoors();
+
+                    if (indoors is AnimalHouse animalHouse)
+                        {
+                            indoorAnimals += animalHouse.animals.Count();
+                        }
+                }
+
+int totalAnimals = outdoorAnimals + indoorAnimals;
+
             string info =
                 $"今日幸运值：{dailyLuck:0.000}\n" +
                 $"今日运气评级：{GetLuckRating(dailyLuck)}\n" +
@@ -41,12 +58,18 @@ namespace FUFinder
                 $"防御：{Game1.player.buffs.Defense}\n" +
                 $"磁铁范围：{Game1.player.buffs.MagneticRadius}\n" +
 
+                $"动物总数：{totalAnimals}\n" +
+                $"户外动物数：{outdoorAnimals}\n" +
+                $"室内动物数：{indoorAnimals}\n" +
+
                 $"当前地图：{Game1.currentLocation.NameOrUniqueName}\n" +
                 $"坐标：X {Game1.player.TilePoint.X} / Y {Game1.player.TilePoint.Y}";
-                
 
+                
+            
             Game1.activeClickableMenu = new FUFinderMenu(info);
         }
+        
 
         private string GetLuckRating(double luck)
         {
