@@ -1,9 +1,12 @@
 using System.Linq;
 using System.Text;
+using Microsoft.Xna.Framework.Graphics;
 using StardewModdingAPI;
 using StardewModdingAPI.Events;
 using StardewValley;
 using StardewValley.Locations;
+using StardewValley.GameData.Objects;
+using StardewValley.GameData.Shops;
 
 namespace FUFinder
 {
@@ -12,7 +15,56 @@ namespace FUFinder
         public override void Entry(IModHelper helper)
         {
             helper.Events.Input.ButtonPressed += OnButtonPressed;
+            helper.Events.Content.AssetRequested += OnAssetRequested;
+
             Monitor.Log("FU Finder loaded.", LogLevel.Info);
+        }
+
+        private void OnAssetRequested(object? sender, AssetRequestedEventArgs e)
+        {
+            if (e.NameWithoutLocale.IsEquivalentTo("Mods/Stan.FUFinder/FUFinderIcon"))
+            {
+                e.LoadFromModFile<Texture2D>("assets/fufinder.png", AssetLoadPriority.Exclusive);
+            }
+
+            if (e.NameWithoutLocale.IsEquivalentTo("Data/Objects"))
+            {
+                e.Edit(asset =>
+                {
+                    var data = asset.AsDictionary<string, ObjectData>().Data;
+
+                    data["Stan.FUFinder"] = new ObjectData
+                    {
+                        Name = "FU Finder",
+                        DisplayName = "FU Finder",
+                        Description = "Reveals information the game chooses not to show. Unlike Finder.",
+                        Type = "Basic",
+                        Category = StardewValley.Object.junkCategory,
+                        Price = 1000,
+                        Edibility = -300,
+                        Texture = "Mods/Stan.FUFinder/FUFinderIcon",
+                        SpriteIndex = 0
+                    };
+                });
+            }
+
+            if (e.NameWithoutLocale.IsEquivalentTo("Data/Shops"))
+            {
+                e.Edit(asset =>
+                {
+                    var data = asset.AsDictionary<string, ShopData>().Data;
+
+                    if (!data.TryGetValue("SeedShop", out var shop))
+                        return;
+
+                    shop.Items.Add(new ShopItemData
+                    {
+                        Id = "Stan.FUFinder",
+                        ItemId = "Stan.FUFinder",
+                        Price = 1000
+                    });
+                });
+            }
         }
 
         private void OnButtonPressed(object? sender, ButtonPressedEventArgs e)
@@ -21,7 +73,20 @@ namespace FUFinder
                 return;
 
             if (e.Button == SButton.K)
+            {
                 ShowFUFinderMenu();
+                return;
+            }
+
+            if (e.Button == SButton.MouseRight)
+            {
+                Item? currentItem = Game1.player.CurrentItem;
+
+                if (currentItem != null && currentItem.QualifiedItemId == "(O)Stan.FUFinder")
+                {
+                    ShowFUFinderMenu();
+                }
+            }
         }
 
         private void ShowFUFinderMenu()
@@ -79,15 +144,12 @@ namespace FUFinder
                 $"今日运气评级：{GetLuckRating(dailyLuck)}\n" +
                 $"额外幸运：{Game1.player.buffs.LuckLevel}\n" +
                 $"明日天气：{GetTomorrowWeather()}\n\n" +
-
                 $"体力：{Game1.player.Stamina:0} / {Game1.player.MaxStamina}\n" +
                 $"生命：{Game1.player.health} / {Game1.player.maxHealth}\n\n" +
-
                 $"移动速度：{Game1.player.addedSpeed}\n" +
                 $"攻击加成：{Game1.player.buffs.Attack}\n" +
                 $"防御：{Game1.player.buffs.Defense}\n" +
                 $"磁铁范围：{Game1.player.buffs.MagneticRadius}\n\n" +
-
                 $"当前地图：{GetLocationName(Game1.currentLocation.NameOrUniqueName)}\n" +
                 $"坐标：X {Game1.player.TilePoint.X} / Y {Game1.player.TilePoint.Y}";
 
