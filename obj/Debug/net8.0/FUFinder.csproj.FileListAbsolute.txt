@@ -6,3 +6,4 @@
 /Users/stan/code/stardewvellyfullfishing/FUFinder/obj/Debug/net8.0/FUFinder.AssemblyInfo.cs
 /Users/stan/code/stardewvellyfullfishing/FUFinder/obj/Debug/net8.0/FUFinder.csproj.CoreCompileInputs.cache
 /Users/stan/code/stardewvellyfullfishing/FUFinder/obj/Debug/net8.0/FUFinder.dll
+/Users/stan/code/stardewvellyfullfishing/FUFinder/obj/Debug/net8.0/FUFinder.sourcelink.json

@@ -129,34 +129,37 @@ namespace FUFinder
             int totalAnimals = outdoorAnimals + indoorAnimals;
 
             StringBuilder animalInfo = new();
-            AddAnimalLine(animalInfo, "猪", pigCount);
-            AddAnimalLine(animalInfo, "牛", cowCount);
-            AddAnimalLine(animalInfo, "山羊", goatCount);
-            AddAnimalLine(animalInfo, "绵羊", sheepCount);
-            AddAnimalLine(animalInfo, "鸡", chickenCount);
-            AddAnimalLine(animalInfo, "鸭", duckCount);
-            AddAnimalLine(animalInfo, "兔", rabbitCount);
-            AddAnimalLine(animalInfo, "恐龙", dinosaurCount);
-            AddAnimalLine(animalInfo, "鸵鸟", ostrichCount);
+            AddAnimalLine(animalInfo, T("Pig", "猪"), pigCount);
+            AddAnimalLine(animalInfo, T("Cow", "牛"), cowCount);
+            AddAnimalLine(animalInfo, T("Goat", "山羊"), goatCount);
+            AddAnimalLine(animalInfo, T("Sheep", "绵羊"), sheepCount);
+            AddAnimalLine(animalInfo, T("Chicken", "鸡"), chickenCount);
+            AddAnimalLine(animalInfo, T("Duck", "鸭"), duckCount);
+            AddAnimalLine(animalInfo, T("Rabbit", "兔"), rabbitCount);
+            AddAnimalLine(animalInfo, T("Dinosaur", "恐龙"), dinosaurCount);
+            AddAnimalLine(animalInfo, T("Ostrich", "鸵鸟"), ostrichCount);
 
             string leftInfo =
-                $"今日幸运值：{dailyLuck:0.000}\n" +
-                $"今日运气评级：{GetLuckRating(dailyLuck)}\n" +
-                $"额外幸运：{Game1.player.buffs.LuckLevel}\n" +
-                $"明日天气：{GetTomorrowWeather()}\n\n" +
-                $"体力：{Game1.player.Stamina:0} / {Game1.player.MaxStamina}\n" +
-                $"生命：{Game1.player.health} / {Game1.player.maxHealth}\n\n" +
-                $"移动速度：{Game1.player.addedSpeed}\n" +
-                $"攻击加成：{Game1.player.buffs.Attack}\n" +
-                $"防御：{Game1.player.buffs.Defense}\n" +
-                $"磁铁范围：{Game1.player.buffs.MagneticRadius}\n\n" +
-                $"当前地图：{GetLocationName(Game1.currentLocation.NameOrUniqueName)}\n" +
-                $"坐标：X {Game1.player.TilePoint.X} / Y {Game1.player.TilePoint.Y}";
+                $"{T("Daily Luck", "今日幸运值")}：{dailyLuck:0.000}\n" +
+                $"{T("Luck Rating", "今日运气评级")}：{GetLuckRating(dailyLuck)}\n" +
+                $"{T("Extra Luck", "额外幸运")}：{Game1.player.buffs.LuckLevel}\n" +
+                $"{T("Tomorrow Weather", "明日天气")}：{GetTomorrowWeather()}\n\n" +
+
+                $"{T("Stamina", "体力")}：{Game1.player.Stamina:0} / {Game1.player.MaxStamina}\n" +
+                $"{T("Health", "生命")}：{Game1.player.health} / {Game1.player.maxHealth}\n\n" +
+
+                $"{T("Movement Speed", "移动速度")}：{Game1.player.addedSpeed}\n" +
+                $"{T("Attack Bonus", "攻击加成")}：{Game1.player.buffs.Attack}\n" +
+                $"{T("Defense", "防御")}：{Game1.player.buffs.Defense}\n" +
+                $"{T("Magnet Radius", "磁铁范围")}：{Game1.player.buffs.MagneticRadius}\n\n" +
+
+                $"{T("Current Map", "当前地图")}：{GetLocationName(Game1.currentLocation.NameOrUniqueName)}\n" +
+                $"{T("Coordinates", "坐标")}：X {Game1.player.TilePoint.X} / Y {Game1.player.TilePoint.Y}";
 
             string rightInfo =
-                $"动物总数：{totalAnimals}\n" +
-                $"户外动物数：{outdoorAnimals}\n" +
-                $"室内动物数：{indoorAnimals}\n\n" +
+                $"{T("Total Animals", "动物总数")}：{totalAnimals}\n" +
+                $"{T("Outdoor Animals", "户外动物数")}：{outdoorAnimals}\n" +
+                $"{T("Indoor Animals", "室内动物数")}：{indoorAnimals}\n\n" +
                 animalInfo;
 
             Game1.activeClickableMenu = new FUFinderMenu(leftInfo, rightInfo);
@@ -203,6 +206,23 @@ namespace FUFinder
 
         private string GetLuckRating(double luck)
         {
+            if (IsEnglish())
+            {
+                if (luck >= 0.07)
+                    return "Excellent";
+
+                if (luck >= 0.02)
+                    return "Good";
+
+                if (luck > -0.02)
+                    return "Neutral";
+
+                if (luck > -0.07)
+                    return "Bad";
+
+                return "Terrible";
+            }
+
             if (luck >= 0.07)
                 return "大吉";
 
@@ -222,19 +242,22 @@ namespace FUFinder
         {
             return Game1.weatherForTomorrow switch
             {
-                Game1.weather_sunny => "晴天",
-                Game1.weather_rain => "下雨",
-                Game1.weather_lightning => "雷雨",
-                Game1.weather_snow => "下雪",
-                Game1.weather_debris => "大风",
-                Game1.weather_festival => "节日",
-                Game1.weather_wedding => "婚礼",
-                _ => "未知"
+                Game1.weather_sunny => T("Sunny", "晴天"),
+                Game1.weather_rain => T("Rain", "下雨"),
+                Game1.weather_lightning => T("Storm", "雷雨"),
+                Game1.weather_snow => T("Snow", "下雪"),
+                Game1.weather_debris => T("Windy", "大风"),
+                Game1.weather_festival => T("Festival", "节日"),
+                Game1.weather_wedding => T("Wedding", "婚礼"),
+                _ => T("Unknown", "未知")
             };
         }
 
         private string GetLocationName(string locationName)
         {
+            if (IsEnglish())
+                return locationName;
+
             return locationName switch
             {
                 "FarmHouse" => "农舍",
@@ -257,5 +280,15 @@ namespace FUFinder
                 _ => locationName
             };
         }
+
+        private string T(string en, string zh)
+        {
+            return IsEnglish() ? en : zh;
+        }
+
+        private bool IsEnglish()
+{
+    return LocalizedContentManager.CurrentLanguageCode == LocalizedContentManager.LanguageCode.en;
+}
     }
 }
