@@ -1,0 +1,8 @@
+/Users/stan/code/stardewvellyfullfishing/FUFinder/bin/Debug/net8.0/FUFinder.deps.json
+/Users/stan/code/stardewvellyfullfishing/FUFinder/bin/Debug/net8.0/FUFinder.dll
+/Users/stan/code/stardewvellyfullfishing/FUFinder/obj/Debug/net8.0/FUFinder.csproj.AssemblyReference.cache
+/Users/stan/code/stardewvellyfullfishing/FUFinder/obj/Debug/net8.0/FUFinder.GeneratedMSBuildEditorConfig.editorconfig
+/Users/stan/code/stardewvellyfullfishing/FUFinder/obj/Debug/net8.0/FUFinder.AssemblyInfoInputs.cache
+/Users/stan/code/stardewvellyfullfishing/FUFinder/obj/Debug/net8.0/FUFinder.AssemblyInfo.cs
+/Users/stan/code/stardewvellyfullfishing/FUFinder/obj/Debug/net8.0/FUFinder.csproj.CoreCompileInputs.cache
+/Users/stan/code/stardewvellyfullfishing/FUFinder/obj/Debug/net8.0/FUFinder.dll

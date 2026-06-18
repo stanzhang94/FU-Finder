@@ -1,0 +1,9 @@
+{
+  "Name": "FU Finder",
+  "Author": "Stan",
+  "Version": "1.0.0",
+  "Description": "Don't hide it.",
+  "UniqueID": "Stan.FUFinder",
+  "EntryDll": "FUFinder.dll",
+  "MinimumApiVersion": "4.0.0"
+}
