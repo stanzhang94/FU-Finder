@@ -35,9 +35,14 @@ namespace FUFinder
 
                 $"体力：{Game1.player.Stamina:0} / {Game1.player.MaxStamina}\n" +
                 $"生命：{Game1.player.health} / {Game1.player.maxHealth}\n\n" +
+                $"移动速度：{Game1.player.addedSpeed}\n" +
+                $"攻击：{Game1.player.buffs.Attack}\n" +
+                $"防御：{Game1.player.buffs.Defense}\n" +
+                $"磁铁范围：{Game1.player.buffs.MagneticRadius}\n" +
 
                 $"当前地图：{Game1.currentLocation.NameOrUniqueName}\n" +
                 $"坐标：X {Game1.player.TilePoint.X} / Y {Game1.player.TilePoint.Y}";
+                
 
             Game1.activeClickableMenu = new FUFinderMenu(info);
         }
