@@ -12,9 +12,9 @@ namespace FUFinder
         public FUFinderMenu(string infoText)
             : base(
                 x: (Game1.uiViewport.Width - 900) / 2,
-                y: (Game1.uiViewport.Height - 600) / 2,
+                y: (Game1.uiViewport.Height - 760) / 2,
                 width: 900,
-                height: 600,
+                height: 760,
                 showUpperRightCloseButton: true
             )
         {
