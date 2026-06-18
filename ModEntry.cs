@@ -4,24 +4,61 @@ using StardewValley;
 
 namespace FUFinder
 {
-    public class ModEntry : Mod
+public class ModEntry : Mod
+{
+public override void Entry(IModHelper helper)
+{
+helper.Events.Input.ButtonPressed += OnButtonPressed;
+
+        Monitor.Log("FU Finder loaded.", LogLevel.Info);
+    }
+    private void OnButtonPressed(object? sender, ButtonPressedEventArgs e)
     {
-        public override void Entry(IModHelper helper)
+        if (!Context.IsWorldReady)
+            return;
+        if (e.Button == SButton.K)
         {
-            helper.Events.Input.ButtonPressed += OnButtonPressed;
-
-            Monitor.Log("FU Finder loaded.", LogLevel.Info);
-        }
-
-        private void OnButtonPressed(object? sender, ButtonPressedEventArgs e)
-        {
-            if (!Context.IsWorldReady)
-                return;
-
-            if (e.Button == SButton.K)
-            {
-                Game1.addHUDMessage(new HUDMessage("FU Finder Online", HUDMessage.newQuest_type));
-            }
+            ShowFUFinderMenu();
         }
     }
+    private void ShowFUFinderMenu()
+    {
+        double dailyLuck = Game1.player.team.sharedDailyLuck.Value;
+        string info =
+            $"今日幸运值：{dailyLuck:0.000}\n" +
+            $"今日运气评级：{GetLuckRating(dailyLuck)}\n" +
+            $"明日天气：{GetTomorrowWeather()}\n\n" +
+            $"当前地图：{Game1.currentLocation.NameOrUniqueName}\n" +
+            $"坐标：X {Game1.player.TilePoint.X}\n" +
+            $"坐标：Y {Game1.player.TilePoint.Y}";
+        Game1.activeClickableMenu = new FUFinderMenu(info);
+    }
+    private string GetLuckRating(double luck)
+    {
+        if (luck >= 0.07)
+            return "大吉";
+        if (luck >= 0.02)
+            return "好运";
+        if (luck > -0.02)
+            return "普通";
+        if (luck > -0.07)
+            return "倒霉";
+        return "大凶";
+    }
+    private string GetTomorrowWeather()
+    {
+        return Game1.weatherForTomorrow switch
+        {
+            Game1.weather_sunny => "晴天",
+            Game1.weather_rain => "下雨",
+            Game1.weather_lightning => "雷雨",
+            Game1.weather_snow => "下雪",
+            Game1.weather_debris => "大风",
+            Game1.weather_festival => "节日",
+            Game1.weather_wedding => "婚礼",
+            _ => "未知"
+        };
+    }
+}
+
 }
