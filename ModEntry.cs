@@ -86,12 +86,9 @@ namespace FUFinder
                 $"移动速度：{Game1.player.addedSpeed}\n" +
                 $"攻击加成：{Game1.player.buffs.Attack}\n" +
                 $"防御：{Game1.player.buffs.Defense}\n" +
-                $"暴击率：{Game1.player.buffs.CriticalChanceMultiplier}\n" +
-                $"暴击伤害：{Game1.player.buffs.CriticalPowerMultiplier}\n" +
                 $"磁铁范围：{Game1.player.buffs.MagneticRadius}\n\n" +
 
-
-                $"当前地图：{Game1.currentLocation.NameOrUniqueName}\n" +
+                $"当前地图：{GetLocationName(Game1.currentLocation.NameOrUniqueName)}\n" +
                 $"坐标：X {Game1.player.TilePoint.X} / Y {Game1.player.TilePoint.Y}";
 
             string rightInfo =
@@ -171,6 +168,31 @@ namespace FUFinder
                 Game1.weather_festival => "节日",
                 Game1.weather_wedding => "婚礼",
                 _ => "未知"
+            };
+        }
+
+        private string GetLocationName(string locationName)
+        {
+            return locationName switch
+            {
+                "FarmHouse" => "农舍",
+                "Farm" => "农场",
+                "Town" => "鹈鹕镇",
+                "Mountain" => "山区",
+                "Forest" => "森林",
+                "BusStop" => "巴士站",
+                "Mine" => "矿井",
+                "Beach" => "海滩",
+                "Desert" => "沙漠",
+                "IslandWest" => "姜岛西部",
+                "IslandEast" => "姜岛东部",
+                "IslandNorth" => "姜岛北部",
+                "IslandSouth" => "姜岛南部",
+                "Greenhouse" => "温室",
+                "Barn" => "畜棚",
+                "Coop" => "鸡舍",
+                "Shed" => "小屋",
+                _ => locationName
             };
         }
     }

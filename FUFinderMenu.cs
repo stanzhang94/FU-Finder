@@ -13,9 +13,9 @@ namespace FUFinder
         public FUFinderMenu(string leftText, string rightText)
             : base(
                 x: (Game1.uiViewport.Width - 1000) / 2,
-                y: (Game1.uiViewport.Height - 760) / 2,
+                y: (Game1.uiViewport.Height - 620) / 2,
                 width: 1000,
-                height: 760,
+                height: 620,
                 showUpperRightCloseButton: true
             )
         {
@@ -27,11 +27,17 @@ namespace FUFinder
         {
             Game1.drawDialogueBox(xPositionOnScreen, yPositionOnScreen, width, height, false, true);
 
+            string title = "FU Finder";
+            Vector2 titleSize = Game1.dialogueFont.MeasureString(title);
+
             Utility.drawTextWithShadow(
                 b,
-                "FU Finder",
+                title,
                 Game1.dialogueFont,
-                new Vector2(xPositionOnScreen + 64, yPositionOnScreen + 48),
+                new Vector2(
+                    xPositionOnScreen + (width - titleSize.X) / 2,
+                    yPositionOnScreen + 42
+                ),
                 Game1.textColor
             );
 
@@ -39,7 +45,7 @@ namespace FUFinder
                 b,
                 leftText,
                 Game1.smallFont,
-                new Vector2(xPositionOnScreen + 80, yPositionOnScreen + 140),
+                new Vector2(xPositionOnScreen + 80, yPositionOnScreen + 120),
                 Game1.textColor
             );
 
@@ -47,7 +53,7 @@ namespace FUFinder
                 b,
                 rightText,
                 Game1.smallFont,
-                new Vector2(xPositionOnScreen + 560, yPositionOnScreen + 140),
+                new Vector2(xPositionOnScreen + 560, yPositionOnScreen + 120),
                 Game1.textColor
             );
 
