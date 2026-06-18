@@ -1,4 +1,5 @@
 using System.Linq;
+using System.Text;
 using StardewModdingAPI;
 using StardewModdingAPI.Events;
 using StardewValley;
@@ -11,7 +12,6 @@ namespace FUFinder
         public override void Entry(IModHelper helper)
         {
             helper.Events.Input.ButtonPressed += OnButtonPressed;
-
             Monitor.Log("FU Finder loaded.", LogLevel.Info);
         }
 
@@ -21,9 +21,7 @@ namespace FUFinder
                 return;
 
             if (e.Button == SButton.K)
-            {
                 ShowFUFinderMenu();
-            }
         }
 
         private void ShowFUFinderMenu()
@@ -32,41 +30,51 @@ namespace FUFinder
 
             int outdoorAnimals = Game1.getFarm().animals.Count();
             int indoorAnimals = 0;
+
             int pigCount = 0;
+            int cowCount = 0;
+            int goatCount = 0;
+            int sheepCount = 0;
+            int chickenCount = 0;
             int duckCount = 0;
             int rabbitCount = 0;
-            int cowCount = 0;
+            int dinosaurCount = 0;
+            int ostrichCount = 0;
 
-foreach (var building in Game1.getFarm().buildings)
-{
-    var indoors = building.GetIndoors();
+            foreach (var building in Game1.getFarm().buildings)
+            {
+                var indoors = building.GetIndoors();
 
-    if (indoors is AnimalHouse animalHouse)
-    {
-        indoorAnimals += animalHouse.animals.Count();
+                if (indoors is AnimalHouse animalHouse)
+                {
+                    indoorAnimals += animalHouse.animals.Count();
 
-        foreach (var animal in animalHouse.animals.Values)
-        {
-           string animalType = animal.type.Value;
+                    foreach (var animal in animalHouse.animals.Values)
+                    {
+                        CountAnimalType(animal.type.Value, ref pigCount, ref cowCount, ref goatCount, ref sheepCount, ref chickenCount, ref duckCount, ref rabbitCount, ref dinosaurCount, ref ostrichCount);
+                    }
+                }
+            }
 
-    if (animalType.Contains("Pig"))
-        pigCount++;
+            foreach (var animal in Game1.getFarm().animals.Values)
+            {
+                CountAnimalType(animal.type.Value, ref pigCount, ref cowCount, ref goatCount, ref sheepCount, ref chickenCount, ref duckCount, ref rabbitCount, ref dinosaurCount, ref ostrichCount);
+            }
 
-    if (animalType.Contains("Duck"))
-        duckCount++;
+            int totalAnimals = outdoorAnimals + indoorAnimals;
 
-    if (animalType.Contains("Rabbit"))
-        rabbitCount++;
+            StringBuilder animalInfo = new();
+            AddAnimalLine(animalInfo, "猪", pigCount);
+            AddAnimalLine(animalInfo, "牛", cowCount);
+            AddAnimalLine(animalInfo, "山羊", goatCount);
+            AddAnimalLine(animalInfo, "绵羊", sheepCount);
+            AddAnimalLine(animalInfo, "鸡", chickenCount);
+            AddAnimalLine(animalInfo, "鸭", duckCount);
+            AddAnimalLine(animalInfo, "兔", rabbitCount);
+            AddAnimalLine(animalInfo, "恐龙", dinosaurCount);
+            AddAnimalLine(animalInfo, "鸵鸟", ostrichCount);
 
-    if (animalType.Contains("Cow"))
-        cowCount++;
-        }
-    }
-}
-
-int totalAnimals = outdoorAnimals + indoorAnimals;
-
-            string info =
+            string leftInfo =
                 $"今日幸运值：{dailyLuck:0.000}\n" +
                 $"今日运气评级：{GetLuckRating(dailyLuck)}\n" +
                 $"额外幸运：{Game1.player.buffs.LuckLevel}\n" +
@@ -74,27 +82,65 @@ int totalAnimals = outdoorAnimals + indoorAnimals;
 
                 $"体力：{Game1.player.Stamina:0} / {Game1.player.MaxStamina}\n" +
                 $"生命：{Game1.player.health} / {Game1.player.maxHealth}\n\n" +
+
                 $"移动速度：{Game1.player.addedSpeed}\n" +
                 $"攻击加成：{Game1.player.buffs.Attack}\n" +
                 $"防御：{Game1.player.buffs.Defense}\n" +
-                $"磁铁范围：{Game1.player.buffs.MagneticRadius}\n" +
+                $"暴击率：{Game1.player.buffs.CriticalChanceMultiplier}\n" +
+                $"暴击伤害：{Game1.player.buffs.CriticalPowerMultiplier}\n" +
+                $"磁铁范围：{Game1.player.buffs.MagneticRadius}\n\n" +
 
-                $"动物总数：{totalAnimals}\n" +
-                $"户外动物数：{outdoorAnimals}\n" +
-                $"室内动物数：{indoorAnimals}\n" +
-                $"猪数量：{pigCount}\n" +
-                $"牛数量：{cowCount}\n" +
-                $"鸭数量：{duckCount}\n" +
-                $"兔数量：{rabbitCount}\n" +
 
                 $"当前地图：{Game1.currentLocation.NameOrUniqueName}\n" +
                 $"坐标：X {Game1.player.TilePoint.X} / Y {Game1.player.TilePoint.Y}";
 
-                
-            
-            Game1.activeClickableMenu = new FUFinderMenu(info);
+            string rightInfo =
+                $"动物总数：{totalAnimals}\n" +
+                $"户外动物数：{outdoorAnimals}\n" +
+                $"室内动物数：{indoorAnimals}\n\n" +
+                animalInfo;
+
+            Game1.activeClickableMenu = new FUFinderMenu(leftInfo, rightInfo);
         }
-        
+
+        private void CountAnimalType(
+            string animalType,
+            ref int pigCount,
+            ref int cowCount,
+            ref int goatCount,
+            ref int sheepCount,
+            ref int chickenCount,
+            ref int duckCount,
+            ref int rabbitCount,
+            ref int dinosaurCount,
+            ref int ostrichCount
+        )
+        {
+            if (animalType.Contains("Pig"))
+                pigCount++;
+            else if (animalType.Contains("Cow"))
+                cowCount++;
+            else if (animalType.Contains("Goat"))
+                goatCount++;
+            else if (animalType.Contains("Sheep"))
+                sheepCount++;
+            else if (animalType.Contains("Chicken"))
+                chickenCount++;
+            else if (animalType.Contains("Duck"))
+                duckCount++;
+            else if (animalType.Contains("Rabbit"))
+                rabbitCount++;
+            else if (animalType.Contains("Dinosaur"))
+                dinosaurCount++;
+            else if (animalType.Contains("Ostrich"))
+                ostrichCount++;
+        }
+
+        private void AddAnimalLine(StringBuilder builder, string animalName, int count)
+        {
+            if (count > 0)
+                builder.AppendLine($"{animalName}：{count}");
+        }
 
         private string GetLuckRating(double luck)
         {
