@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("FUFinder")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+6040bc00c035ea30e57be4e838b5302b00121581")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+4bb6b420f7e79c0559bff0e47e776c9796082fbe")]
 [assembly: System.Reflection.AssemblyProductAttribute("FUFinder")]
 [assembly: System.Reflection.AssemblyTitleAttribute("FUFinder")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

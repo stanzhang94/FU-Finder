@@ -32,16 +32,37 @@ namespace FUFinder
 
             int outdoorAnimals = Game1.getFarm().animals.Count();
             int indoorAnimals = 0;
+            int pigCount = 0;
+            int duckCount = 0;
+            int rabbitCount = 0;
+            int cowCount = 0;
 
-            foreach (var building in Game1.getFarm().buildings)
-                {
-                    var indoors = building.GetIndoors();
+foreach (var building in Game1.getFarm().buildings)
+{
+    var indoors = building.GetIndoors();
 
-                    if (indoors is AnimalHouse animalHouse)
-                        {
-                            indoorAnimals += animalHouse.animals.Count();
-                        }
-                }
+    if (indoors is AnimalHouse animalHouse)
+    {
+        indoorAnimals += animalHouse.animals.Count();
+
+        foreach (var animal in animalHouse.animals.Values)
+        {
+           string animalType = animal.type.Value;
+
+    if (animalType.Contains("Pig"))
+        pigCount++;
+
+    if (animalType.Contains("Duck"))
+        duckCount++;
+
+    if (animalType.Contains("Rabbit"))
+        rabbitCount++;
+
+    if (animalType.Contains("Cow"))
+        cowCount++;
+        }
+    }
+}
 
 int totalAnimals = outdoorAnimals + indoorAnimals;
 
@@ -61,6 +82,10 @@ int totalAnimals = outdoorAnimals + indoorAnimals;
                 $"动物总数：{totalAnimals}\n" +
                 $"户外动物数：{outdoorAnimals}\n" +
                 $"室内动物数：{indoorAnimals}\n" +
+                $"猪数量：{pigCount}\n" +
+                $"牛数量：{cowCount}\n" +
+                $"鸭数量：{duckCount}\n" +
+                $"兔数量：{rabbitCount}\n" +
 
                 $"当前地图：{Game1.currentLocation.NameOrUniqueName}\n" +
                 $"坐标：X {Game1.player.TilePoint.X} / Y {Game1.player.TilePoint.Y}";
